@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: ekyc-verification
+
+# External service configuration
+ekyc:
+  services:
+    document:
+      base-url: ${DOCUMENT_VERIFICATION_URL:http://localhost:8081}
+      timeout-ms: 5000
+      path: /api/v1/verify-document
+    biometric:
+      base-url: ${BIOMETRIC_SERVICE_URL:http://localhost:8082}
+      timeout-ms: 8000
+      path: /api/v1/face-match
+    address:
+      base-url: ${ADDRESS_VERIFICATION_URL:http://localhost:8083}
+      timeout-ms: 5000
+      path: /api/v1/verify-address
+    sanctions:
+      base-url: ${SANCTIONS_SERVICE_URL:http://localhost:8084}
+      timeout-ms: 3000
+      path: /api/v1/check-sanctions
+  retry:
+    max-attempts: 3
+    initial-delay-ms: 1000
+    multiplier: 2
+    max-delay-ms: 4000
